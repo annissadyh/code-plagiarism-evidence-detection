@@ -1,0 +1,361 @@
+- NON PLAGIARISM EXAMPLES -
+
+Code 1:
+package dataStructure;
+
+public class InsertionSort {
+
+    // Sorts the first 'limit' elements; limit is capped at the array length
+    public int[] insertionSort(int[] arr, int limit) {
+        int n = Math.min(limit, arr.length);
+        for (int i = 1; i < n; i++) {
+            int key = arr[i];
+            int j = i - 1;
+            while (j >= 0 && arr[j] > key) {
+                arr[j + 1] = arr[j];
+                j--;
+            }
+            arr[j + 1] = key;
+        }
+        return arr;
+    }
+}
+
+Code 2:
+package dataStructure;
+
+public class InsertionSort {
+
+    public int[] insertionSort(int[] arr, int limit) {
+        int end = limit;
+        if (end > arr.length) {
+            end = arr.length;
+        }
+
+        for (int i = 1; i < end; i++) {
+            int current = arr[i];
+            int j = i - 1;
+
+            while (j >= 0 && arr[j] > current) {
+                arr[j + 1] = arr[j];
+                j--;
+            }
+            arr[j + 1] = current;
+        }
+        return arr;
+    }
+}
+
+Code 1:
+package dataStructure;
+
+public class BinarySearch {
+
+    // Returns {index, attempts}; index is -1 when the target is not found
+    public int[] binarySearch(int[] arr, int target) {
+        int left = 0;
+        int right = arr.length - 1;
+        int attempts = 0;
+
+        // Keep searching while the range has at least one element
+        while (left <= right) {
+            attempts++;
+            // Written this way to avoid integer overflow when left + right is large
+            int center = left + (right - left) / 2;
+
+            if (arr[center] == target) {
+                return new int[] { center, attempts };
+            }
+            // Target is in the right half, so discard the left half
+            if (arr[center] < target) {
+                left = center + 1;
+            } else {
+                // Target is in the left half, so discard the right half
+                right = center - 1;
+            }
+        }
+
+        return new int[] { -1, attempts };
+    }
+}
+
+Code 2:
+package dataStructure;
+
+public class BinarySearch {
+
+    // Starts the recursive search over the whole array; result is {position, steps}, position is -1 if absent
+    public int[] binarySearch(int[] arr, int target) {
+        return search(arr, target, 0, arr.length - 1, 0);
+    }
+
+    // Each call halves the range [low, high] and carries the step count forward
+    private int[] search(int[] arr, int target, int low, int high, int steps) {
+        if (low > high) {
+            return new int[] { -1, steps };
+        }
+
+        int count = steps + 1;
+        int mid = (low + high) / 2;
+
+        if (arr[mid] == target) {
+            return new int[] { mid, count };
+        }
+        // Target is greater than the middle value, so search the upper half
+        if (arr[mid] < target) {
+            return search(arr, target, mid + 1, high, count);
+        }
+        // Target is smaller than the middle value, so search the lower half
+        return search(arr, target, low, mid - 1, count);
+    }
+}
+
+Code 1:
+package dataStructure;
+
+public class Queue {
+    private final int[] items;
+    private int size;
+
+    public Queue(int capacity) {
+        items = new int[capacity];
+    }
+
+    public void enqueue(int value) {
+        if (!isFull()) {
+            items[size++] = value;
+        }
+    }
+
+    public void dequeue() {
+        if (!isEmpty()) {
+            size--;
+        }
+    }
+
+    public int peek() {
+        return isEmpty() ? 0 : items[size - 1];
+    }
+
+    public boolean isEmpty() {
+        return size == 0;
+    }
+
+    public boolean isFull() {
+        return size == items.length;
+    }
+}
+
+Code 2:
+package dataStructure;
+
+public class Queue {
+    private final int[] buffer;
+    private int rear = -1;
+    private int count;
+
+    public Queue(int capacity) {
+        buffer = new int[capacity];
+    }
+
+    public void enqueue(int value) {
+        if (isFull()) {
+            return;
+        }
+        rear = (count == 0) ? 0 : (rear + 1) % buffer.length;
+        buffer[rear] = value;
+        count++;
+    }
+
+    public void dequeue() {
+        if (isEmpty()) {
+            return;
+        }
+        count--;
+        rear = (count == 0) ? -1 : (rear - 1 + buffer.length) % buffer.length;
+    }
+
+    // Returns the most recently added element, 0 if empty
+    public int peek() {
+        return isEmpty() ? 0 : buffer[rear];
+    }
+
+    public boolean isEmpty() {
+        return count == 0;
+    }
+
+    public boolean isFull() {
+        return count == buffer.length;
+    }
+}
+
+Code 1:
+package dataStructure;
+
+public class SingleLinkedList {
+    // Pointer to the first node in the list
+    private Node first;
+
+    private static class Node {
+        int value;
+        Node nextNode;
+
+        // Create a node that holds the value and has no next node yet
+        Node(int value) {
+            this.value = value;
+            this.nextNode = null;
+        }
+    }
+
+    // Create an empty list
+    public SingleLinkedList() {
+        first = null;
+    }
+
+    // Return true if the list has no nodes
+    public boolean isEmpty() {
+        return first == null;
+    }
+
+    // Return the value of the first node.
+    // If the list is empty, return -1 as a sign that there is no value.
+    public int peekFirst() {
+        if (first == null) {
+            return -1;
+        }
+        return first.value;
+    }
+
+    // Insert a new node at the front of the list
+    public void addFirst(int value) {
+        Node newNode = new Node(value);
+        newNode.nextNode = first;
+        first = newNode;
+    }
+
+    // Insert a new node at the end of the list
+    public void addLast(int value) {
+        Node newNode = new Node(value);
+        if (first == null) {
+            first = newNode;
+            return;
+        }
+        Node current = first;
+        // Walk until the last node (the node whose nextNode is null)
+        while (current.nextNode != null) {
+            current = current.nextNode;
+        }
+        current.nextNode = newNode;
+    }
+
+    // Remove the first node and return its value.
+    // If the list is empty, return -1.
+    public int removeFirst() {
+        if (first == null) {
+            return -1;
+        }
+        int removedValue = first.value;
+        first = first.nextNode;
+        return removedValue;
+    }
+
+    // Remove the last node and return its value (iterative version)
+    public int removeLast() {
+        if (first == null) {
+            return -1;
+        }
+        if (first.nextNode == null) {
+            int removedValue = first.value;
+            first = null;
+            return removedValue;
+        }
+        // Stop one node before the last node
+        Node previous = first;
+        while (previous.nextNode.nextNode != null) {
+            previous = previous.nextNode;
+        }
+
+        int removedValue = previous.nextNode.value;
+        previous.nextNode = null;
+        return removedValue;
+    }
+}
+
+Code 2:
+package dataStructure;
+
+public class SingleLinkedList {
+    private Node headNode;
+
+    private static class Node {
+        int val;
+        Node link;
+
+        Node(int val) {
+            this.val = val;
+        }
+    }
+
+    public SingleLinkedList() {
+        headNode = null;
+    }
+
+    public boolean isEmpty() {
+        return headNode == null;
+    }
+
+    public int peekFirst() {
+        if (isEmpty()) {
+            return -1;
+        }
+        return headNode.val;
+    }
+
+    public void addFirst(int val) {
+        Node node = new Node(val);
+        node.link = headNode;
+        headNode = node;
+    }
+
+    public void addLast(int val) {
+        Node node = new Node(val);
+        if (isEmpty()) {
+            headNode = node;
+            return;
+        }
+        Node temp = headNode;
+        while (temp.link != null) {
+            temp = temp.link;
+        }
+        temp.link = node;
+    }
+
+    public int removeFirst() {
+        if (isEmpty()) {
+            return -1;
+        }
+        int val = headNode.val;
+        headNode = headNode.link;
+        return val;
+    }
+
+    // Uses a prev/curr pair to find the last node
+    public int removeLast() {
+        if (isEmpty()) {
+            return -1;
+        }
+        if (headNode.link == null) {
+            int val = headNode.val;
+            headNode = null;
+            return val;
+        }
+        Node prev = null;
+        Node curr = headNode;
+        while (curr.link != null) {
+            prev = curr;
+            curr = curr.link;
+        }
+        prev.link = null;
+        return curr.val;
+    }
+}
