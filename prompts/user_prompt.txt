@@ -1,0 +1,21 @@
+Use the reference examples below and the system instructions to analyze the current pair.
+
+REFERENCE EXAMPLES:
+{few-shot-examples}
+
+
+CURRENT CODE PAIR
+Code A:
+{original_code1}
+
+Code B:
+{original_code2}
+
+Return ONLY a valid JSON object with exactly these keys:
+{{
+  "same_code_structure": "Yes/No",
+  "identifier_modification": "Yes/No",
+  "comments_modification": "Yes/No",
+  "function_modification": "Yes/No",
+  "reason": "short, simple English explanation, maximum 100 words"
+}}
