@@ -1,0 +1,268 @@
+- PLAGIARISM EXAMPLES -
+
+Same Code Structure:
+
+Code 1:
+package dataStructure;
+
+public class BubbleSort {
+
+    // Sorts the array in ascending order using at most n passes
+    public int[] bubbleSort(int[] arr, int n) {
+        // Copy the array so the original input is not changed
+        int[] result = arr.clone();
+        int len = result.length;
+
+        // Run at most n passes (and never more than len - 1 passes)
+        for (int i = 0; i < n && i < len - 1; i++) {
+
+            // Compare neighbors
+            // the last i elements are already in place
+            for (int j = 0; j < len - i - 1; j++) {
+
+                // If the left element is bigger, swap it with the right one
+                if (result[j] > result[j + 1]) {
+                    int temp = result[j];
+                    result[j] = result[j + 1];
+                    result[j + 1] = temp;
+                }
+            }
+        }
+
+        // Return the sorted (or partially sorted) copy
+        return result;
+    }
+}
+
+Code 2:
+package dataStructure;
+
+public class BubbleSort {
+
+    // Sorts the array in ascending order using at most n passes
+    public int[] bubbleSort(int[] arr, int n) {
+        // Copy the array so the original input is not changed
+        int[] result = arr.clone();
+        int len = result.length;
+
+        // Run at most n passes (and never more than len - 1 passes)
+        for (int i = 0; i < n && i < len - 1; i++) {
+
+            // Compare neighbors; the last i elements are already in place
+            for (int j = 0; j < len - i - 1; j++) {
+
+                // If the left element is bigger, swap it with the right one
+                if (result[j] > result[j + 1]) {
+                    int temp = result[j];
+                    result[j] = result[j + 1];
+                    result[j + 1] = temp;
+                }
+            }
+        }
+
+        // Return the sorted (or partially sorted) copy
+        return result;
+    }
+}
+
+Identifiers Modification:
+
+Code 1:
+package dataStructure;
+
+public class SequentialSearch {
+
+    // Returns {index, comparisons}; index is -1 when the key is not found
+    public int[] sequentialSearch(int[] arr, int key) {
+        if (arr == null || arr.length == 0) {
+            return new int[] { -1, 0 };
+        }
+
+        int count = 0;
+
+        for (int idx = 0; idx < arr.length; idx++) {
+            count++;
+            if (arr[idx] == key) {
+                return new int[] { idx, count };
+            }
+        }
+
+        return new int[] { -1, count };
+    }
+}
+
+Code 2:
+package dataStructure;
+
+public class SequentialSearch {
+
+    // Returns {index, comparisons}; index is -1 when the value is not found
+    public int[] sequentialSearch(int[] data, int searchValue) {
+        if (data == null || data.length == 0) {
+            return new int[] { -1, 0 };
+        }
+
+        int iterations = 0;
+
+        for (int position = 0; position < data.length; position++) {
+            iterations++;
+            if (data[position] == searchValue) {
+                return new int[] { position, iterations };
+            }
+        }
+
+        return new int[] { -1, iterations };
+    }
+}
+
+Comments Modification:
+
+Code 1:
+package dataStructure;
+
+/**
+ * Fixed-size array-based stack.
+ * Items are added and removed at the top index.
+ * Peek returns 0 when the stack is empty.
+ */
+public class Stack {
+    private int[] stackArr;
+    private int top;
+
+    public Stack(int size) {
+        stackArr = new int[size];
+        top = -1;
+    }
+
+    public void push(int val) {
+        if (!isFull()) {
+            stackArr[++top] = val;
+        }
+    }
+
+    public void pop() {
+        if (!isEmpty()) {
+            top--;
+        }
+    }
+
+    public int peek() {
+        if (top == -1)
+            return 0;
+        return stackArr[top];
+    }
+
+    public boolean isEmpty() {
+        return top == -1;
+    }
+
+    public boolean isFull() {
+        return top == stackArr.length - 1;
+    }
+}
+
+Code 2:
+package dataStructure;
+
+/**
+ * Stack implemented with a fixed-length integer array.
+ * The top index starts at -1 and moves with each push or pop.
+ * Push and pop are ignored when the stack is full or empty.
+ */
+public class Stack {
+    private int[] stackArr;
+    private int top;
+
+    public Stack(int size) {
+        stackArr = new int[size];
+        top = -1;
+    }
+
+    public void push(int val) {
+        if (!isFull()) {
+            stackArr[++top] = val;
+        }
+    }
+
+    public void pop() {
+        if (!isEmpty()) {
+            top--;
+        }
+    }
+
+    public int peek() {
+        if (top == -1)
+            return 0;
+        return stackArr[top];
+    }
+
+    public boolean isEmpty() {
+        return top == -1;
+    }
+
+    public boolean isFull() {
+        return top == stackArr.length - 1;
+    }
+}
+
+Function Modification:
+
+Code 1:
+package dataStructure;
+
+// Bubble sort that runs a given number of iterations.
+// Each iteration moves the largest unsorted value to the end.
+
+public class BubbleSort {
+
+    public int[] bubbleSort(int[] arr, int iterations) {
+        int n = arr.length;
+        // Limit iterations to the number of passes needed to sort
+        int passes = Math.min(iterations, n - 1);
+        for (int i = 0; i < passes; i++) {
+            // Compare adjacent elements and swap if out of order
+            for (int j = 0; j < n - 1 - i; j++) {
+                if (arr[j] > arr[j + 1]) {
+                    int temp = arr[j];
+                    arr[j] = arr[j + 1];
+                    arr[j + 1] = temp;
+                }
+            }
+        }
+        return arr;
+    }
+}
+
+Code 2:
+package dataStructure;
+
+// Bubble sort that runs a given number of iterations.
+// Each iteration moves the largest unsorted value to the end.
+
+public class BubbleSort {
+
+    public int[] bubbleSort(int[] arr, int iterations) {
+        int n = arr.length;
+        // Limit iterations to the number of passes needed to sort
+        int passes = Math.min(iterations, n - 1);
+        for (int i = 0; i < passes; i++) {
+            bubblePass(arr, n - 1 - i);
+        }
+        return arr;
+    }
+
+    private void bubblePass(int[] arr, int last) {
+        // Compare adjacent elements and swap if out of order
+        for (int j = 0; j < last; j++) {
+            if (arr[j] > arr[j + 1]) {
+                swap(arr, j, j + 1);
+            }
+        }
+    }
+
+    private void swap(int[] arr, int first, int second) {
+        int temp = arr[first];
+        arr[first] = arr[second];
+        arr[second] = temp;
+    }
+}
